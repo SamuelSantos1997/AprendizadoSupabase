@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CityPlaces — Locais</title>
+  <link rel="stylesheet" href="./assets/css/app.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/nav.js"></script>
+  <script defer src="./assets/js/locais.js"></script>
+</head>
+<body class="screen">
+  <header class="topbar">
+    <div class="logo">LOGO</div>
+    <div class="user">
+      <span>Olá, <span id="shortName">...</span></span>
+    </div>
+  </header>
+
+  <main class="content">
+    <h2>Locais</h2>
+    <form id="novoLocal" class="row">
+      <input id="nomeLocal" placeholder="Nome" required />
+      <input id="enderecoLocal" placeholder="Endereço" required />
+      <button class="btn" type="submit">Adicionar</button>
+    </form>
+    <ul id="listaLocais" class="list"></ul>
+  </main>
+
+  <nav class="bottombar" data-active="locais">
+    <a href="home.html" data-tab="home">Home</a>
+    <a href="locais.html" data-tab="locais">Locais</a>
+    <a href="ranking.html" data-tab="ranking">Ranking</a>
+    <a href="perfil.html" data-tab="perfil">Perfil</a>
+  </nav>
+</body>
+</html>

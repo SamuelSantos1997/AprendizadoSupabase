@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CityPlaces — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/app.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/auth.js"></script>
+</head>
+<body class="screen screen-auth">
+  <div class="banner">BANNER</div>
+
+  <form id="loginForm" class="card">
+    <h1>Entrar</h1>
+    <label>Email</label>
+    <input type="email" id="email" placeholder="email@exemplo.com" required />
+    <label>Senha</label>
+    <input type="password" id="password" placeholder="••••••••" required />
+    <button type="submit" class="btn">Login</button>
+    <p class="alt">Não tem conta? <a href="#" id="toggleToSignup">Cadastre-se</a></p>
+  </form>
+
+  <form id="signupForm" class="card hidden">
+    <h1>Cadastrar</h1>
+    <label>Nome</label>
+    <input type="text" id="su_name" placeholder="Seu nome" required />
+    <label>Email</label>
+    <input type="email" id="su_email" placeholder="email@exemplo.com" required />
+    <label>Senha</label>
+    <input type="password" id="su_password" placeholder="Mín. 6 caracteres" required />
+    <button type="submit" class="btn">Criar conta</button>
+    <p class="alt">Já possui conta? <a href="#" id="toggleToLogin">Fazer login</a></p>
+  </form>
+</body>
+</html>

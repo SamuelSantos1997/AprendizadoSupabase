@@ -1,0 +1,28 @@
+:root{--bg:#0b1220;--card:#10192d;--muted:#cbd5e1;--text:#e2e8f0;--accent:#22c55e;--border:#23304a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Sego UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+.screen{display:flex;flex-direction:column;min-height:100vh}
+.screen-auth{display:grid;place-items:center;padding:2rem}
+.banner{width:min(520px,92vw);height:120px;border:2px dashed var(--border);border-radius:16px;margin:1rem auto 0;display:grid;place-items:center;color:var(--muted);letter-spacing:.08em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem;width:min(520px,92vw);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.card h1{margin:.25rem 0 1rem;font-size:1.3rem}
+label{font-size:.9rem;color:var(--muted);margin:.25rem 0}
+input,textarea{width:100%;padding:.8rem;border-radius:12px;border:1px solid var(--border);background:#0b1424;color:var(--text);outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+.btn{appearance:none;border:none;background:var(--accent);color:#041210;padding:.8rem 1rem;border-radius:12px;margin-top:.8rem;font-weight:700;cursor:pointer}
+.btn-sm{padding:.4rem .7rem;border-radius:10px}
+.alt{margin-top:.6rem;color:var(--muted)} .alt a{color:#8abaff}
+.hidden{display:none}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;background:var(--card);border-bottom:1px solid var(--border)}
+.logo{font-weight:800;letter-spacing:.1em}
+.content{flex:1;padding:1rem;display:block}
+.bottombar{display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;background:var(--card);border-top:1px solid var(--border);position:sticky;bottom:0}
+.bottombar a{padding:.8rem 0;text-align:center;text-decoration:none;color:var(--muted);font-weight:600}
+.bottombar[data-active] a[data-tab]{opacity:.65}
+.bottombar[data-active] a[data-tab]:where([data-tab]){border-top:3px solid transparent}
+.bottombar[data-active] a[data-tab]:where([href$="%ACTIVE%"]){border-color:var(--accent)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap}
+.list{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.5rem}
+.list li{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.8rem}
+.form{max-width:560px}

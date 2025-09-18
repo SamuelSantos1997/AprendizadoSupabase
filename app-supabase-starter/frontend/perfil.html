@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CityPlaces — Perfil</title>
+  <link rel="stylesheet" href="./assets/css/app.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/nav.js"></script>
+  <script defer src="./assets/js/perfil.js"></script>
+</head>
+<body class="screen">
+  <header class="topbar">
+    <div class="logo">LOGO</div>
+    <div class="user"><span>Olá, <span id="perfilNomeTopo">...</span></span></div>
+  </header>
+
+  <main class="content">
+    <h2>Editar Perfil</h2>
+    <form id="formPerfil" class="form">
+      <label>Nome</label>
+      <input id="pf_nome" required />
+      <label>Bio</label>
+      <textarea id="pf_bio" rows="3"></textarea>
+      <button class="btn" type="submit">Salvar</button>
+    </form>
+  </main>
+
+  <nav class="bottombar" data-active="perfil">
+    <a href="home.html" data-tab="home">Home</a>
+    <a href="locais.html" data-tab="locais">Locais</a>
+    <a href="ranking.html" data-tab="ranking">Ranking</a>
+    <a href="perfil.html" data-tab="perfil">Perfil</a>
+  </nav>
+</body>
+</html>
