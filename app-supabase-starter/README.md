@@ -1,58 +1,63 @@
-# CityPlaces — App estilo "mobile" (Frontend + Backend + Supabase)
+CityPlaces — Mobile-Style App (Frontend + Backend + Supabase)
+A simple project based on a mobile app layout: login/register, Home, Places, Ranking, and Profile.
+🔧 Stack
 
-Projeto simples baseado no seu esboço: login/cadastro, Home, Locais, Ranking e Perfil.
+Frontend: HTML + CSS + Vanilla JS + supabase-js (Auth + DB)
+Backend: Node.js + Express (JWT validation and endpoints)
+Database: Supabase (Auth, Tables, RPC for ranking)
 
-## 🔧 Stack
-- **Frontend:** HTML + CSS + JS (vanilla) + supabase-js (Auth + DB)
-- **Backend:** Node.js + Express (validação do JWT e endpoints)
-- **Banco:** Supabase (Auth, Tabelas, RPC para ranking)
-
-## 📂 Estrutura
-```
+📂 Project Structure
 frontend/
-  index.html         # Login/Cadastro
-  home.html          # Home c/ topo "Olá, Nome" + Sair
-  locais.html        # CRUD básico de locais
-  ranking.html       # Ranking de locais (RPC)
-  perfil.html        # Edição de perfil
+  index.html         # Login / Register
+  home.html          # Home with "Hello, Name" header + Logout
+  locais.html        # Basic Places CRUD
+  ranking.html       # Places ranking (RPC)
+  perfil.html        # Profile editing
   assets/css/app.css
   assets/js/*.js
+
 backend/
   src/server.js
   src/middleware/auth.js
   src/routes/{places,profile,ranking}.js
   .env.example
-supabase_schema.sql  # Crie as tabelas e políticas
-```
 
-## ▶️ Como rodar
-1. **Supabase**
-   - Crie o projeto e copie `URL` e chaves (`anon` e `service role`).
-   - Execute o conteúdo de **`supabase_schema.sql`** na aba SQL.
-2. **Frontend**
-   - Edite `frontend/assets/js/config.js` com `SUPABASE_URL` e `SUPABASE_ANON_KEY`.
-   - Abra `frontend/index.html` no navegador (use uma extensão de live server se preferir).
-3. **Backend**
-   - `cd backend`
-   - `npm i`
-   - Copie `.env.example` para `.env` e preencha `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`.
-   - `npm run dev` (porta padrão **5173**).
-4. **Usando o backend (opcional)**
-   - A UI usa **supabase direto** para operações simples.
-   - O backend está pronto para cenários que exigem segredo/role (ex.: admin) e validação do token.
-   - Para chamar seu backend do frontend, envie o header `Authorization: Bearer <jwt>` (pegue com `supabase.auth.getSession()`).
-   - Você pode estender as páginas para usarem a API própria.
+supabase_schema.sql  # Table definitions and RLS policies
+▶️ How to Run
+1. Supabase
 
-## ✨ Notas
-- Layout com barra inferior fixa (Home / Locais / Ranking / Perfil), estilo app.
-- Autenticação: email + senha com Supabase.
-- `Locais`: cria e lista locais.
-- `Ranking`: usa a função SQL `get_places_ranking`.
-- `Perfil`: atualiza `name` e `bio` na tabela `profiles`.
-- Políticas RLS criadas para segurança mínima.
+Create a Supabase project and copy the URL, anon key, and service role key.
+Run the contents of supabase_schema.sql in the SQL editor tab.
 
-## 🚀 Publicação
-- Suba para um repositório no GitHub e ative o GitHub Pages para servir `frontend/`.
-- Para a API, use render.com, fly.io ou Railway com as variáveis de ambiente do `.env`.
+2. Frontend
 
-Bom dev! 🎯
+Edit frontend/assets/js/config.js with your SUPABASE_URL and SUPABASE_ANON_KEY.
+Open frontend/index.html in your browser (use a Live Server extension if preferred).
+
+3. Backend
+
+Navigate to the backend folder: cd backend
+Install dependencies: npm i
+Copy .env.example to .env and fill in SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
+Start the dev server: npm run dev (default port: 5173)
+
+4. Using the Backend (Optional)
+
+The UI communicates directly with Supabase for simple operations.
+The backend is ready for scenarios that require elevated roles or server-side token validation (e.g., admin actions).
+To call the backend from the frontend, send the header Authorization: Bearer <jwt> — retrieve the token via supabase.auth.getSession().
+You can extend any page to consume your own API endpoints.
+
+✨ Notes
+
+Fixed bottom navigation bar (Home / Places / Ranking / Profile), mobile app style.
+Authentication via email and password using Supabase Auth.
+Places: create and list places.
+Ranking: powered by the SQL function get_places_ranking.
+Profile: updates name and bio in the profiles table.
+RLS policies are configured for baseline security.
+
+🚀 Deployment
+
+Push to a GitHub repository and enable GitHub Pages to serve the frontend/ folder.
+For the API, deploy to Render, Fly.io, or Railway using the environment variables from your .env file.
